@@ -1,203 +1,386 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>POPKID'S MD Pair Code</title>
+  <meta name="theme-color" content="#0878df">
+  <title>POPKID MD | Pair Code</title>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: 'Inter', system-ui;
-      background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(102,190,255,.5), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(0,70,190,.5), transparent 35%),
+        linear-gradient(145deg, #0878df, #0750a9 55%, #031e55);
       color: white;
       text-align: center;
       padding: 20px;
       margin: 0;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
     }
-    .card {
-      max-width: 460px;
-      margin: 40px auto;
-      background: white;
-      color: #111;
-      border-radius: 20px;
-      padding: 35px 25px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    }
-    .logo { width: 90px; height: 90px; background: #000; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 42px; }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    p { color: #555; margin-bottom: 25px; }
 
-    /* Mode toggle */
+    .card {
+      width: 100%;
+      max-width: 460px;
+      margin: 20px auto;
+      padding: 35px 25px;
+      border-radius: 32px;
+      background: rgba(255,255,255,.16);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow:
+        0 25px 65px rgba(0,20,70,.28),
+        inset 0 1px 1px rgba(255,255,255,.25);
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 28px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 43px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+
+    h1 {
+      margin: 0 0 9px;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: white;
+    }
+
+    p {
+      color: rgba(255,255,255,.8);
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    /* iOS Glass Mode Toggle */
+
     .toggle {
       display: flex;
-      background: #f3f3f3;
-      border-radius: 12px;
-      padding: 4px;
+      background: rgba(0,30,90,.28);
+      border-radius: 18px;
+      padding: 5px;
       margin-bottom: 25px;
-      border: 1px solid #eee;
+      border: 1px solid rgba(255,255,255,.15);
     }
+
     .toggle-option {
       flex: 1;
-      padding: 12px 10px;
+      padding: 13px 8px;
       text-align: center;
       cursor: pointer;
-      border-radius: 8px;
-      font-size: 15px;
+      border-radius: 14px;
+      font-size: 14px;
       font-weight: 600;
-      color: #111;
-      transition: all 0.2s ease;
+      color: rgba(255,255,255,.8);
+      transition: all .25s ease;
     }
+
     .toggle-option.active {
-      background: #000;
-      color: #fff;
+      background: rgba(255,255,255,.95);
+      color: #0758b8;
+      box-shadow: 0 3px 12px rgba(0,0,0,.15);
     }
+
+    /* Phone Input */
 
     input {
       width: 100%;
-      padding: 16px 20px;
-      font-size: 18px;
-      border: 2px solid #ddd;
-      border-radius: 12px;
-      margin-bottom: 20px;
+      padding: 17px 18px;
+      font-size: 17px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 17px;
+      margin-bottom: 17px;
       text-align: center;
-      font-weight: 500;
-      box-sizing: border-box;
+      font-weight: 600;
+      color: white;
+      background: rgba(255,255,255,.14);
+      outline: none;
+      transition: .25s ease;
     }
+
+    input::placeholder {
+      color: rgba(255,255,255,.7);
+    }
+
+    input:focus {
+      border-color: white;
+      background: rgba(255,255,255,.22);
+      box-shadow: 0 0 0 4px rgba(255,255,255,.1);
+    }
+
+    /* Buttons */
+
     button {
       width: 100%;
-      padding: 16px;
-      background: #000;
-      color: white;
+      padding: 17px;
+      background: linear-gradient(135deg, #ffffff, #d9edff);
+      color: #0758b8;
       border: none;
-      border-radius: 12px;
-      font-size: 18px;
-      font-weight: 600;
+      border-radius: 17px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 22px rgba(0,20,70,.15);
     }
+
+    button:active {
+      transform: scale(.97);
+    }
+
+    /* Loading */
+
     .loader {
       display: none;
       flex-direction: column;
       align-items: center;
       margin: 30px 0;
     }
+
     .spinner {
-      width: 50px;
-      height: 50px;
-      border: 5px solid #f3f3f3;
-      border-top: 5px solid #000;
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255,255,255,.25);
+      border-top: 4px solid white;
       border-radius: 50%;
       animation: spin 1s linear infinite;
       margin-bottom: 15px;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Pair Code Box */
+
     .code-box {
-      background: #f8f8f8;
-      border-radius: 16px;
-      padding: 25px 15px;
-      font-size: 32px;
-      letter-spacing: 12px;
-      font-weight: 600;
+      background:
+        linear-gradient(rgba(0,25,75,.48), rgba(0,25,75,.48)),
+        url('https://i.ibb.co/qM43PgdX/file-00000000bfd482119e2aec4e1f4e0d38.png') center/cover no-repeat;
+      border: 1px solid rgba(255,255,255,.3);
+      color: white;
+      border-radius: 24px;
+      padding: 28px 12px;
+      font-size: 30px;
+      letter-spacing: 9px;
+      font-weight: 800;
       margin: 20px 0;
-      min-height: 70px;
+      min-height: 85px;
       display: flex;
       align-items: center;
       justify-content: center;
+      text-shadow: 0 3px 12px rgba(0,0,0,.7);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      overflow-wrap: anywhere;
     }
+
+    /* QR Box */
+
     .qr-box {
-      background: #f8f8f8;
-      border-radius: 16px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 25px;
       padding: 25px 15px;
       margin: 20px 0;
       display: none;
       flex-direction: column;
       align-items: center;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
     }
+
     .qr-box img {
       width: 100%;
       max-width: 260px;
       height: auto;
-      border-radius: 12px;
+      border-radius: 18px;
       background: #fff;
       padding: 10px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
     }
+
     .qr-box small {
-      color: #666;
+      color: rgba(255,255,255,.9);
       margin-top: 15px;
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.8;
     }
+
+    /* Copy Button */
+
     .copy-btn {
       width: 100%;
-      padding: 14px;
-      background: #22c55e;
+      padding: 15px;
+      background: linear-gradient(135deg, #30d987, #12a968);
       color: white;
-      border: none;
-      border-radius: 12px;
-      font-size: 17px;
-      font-weight: 600;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 17px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
       margin-top: 10px;
+      box-shadow: 0 8px 20px rgba(0,100,60,.2);
     }
-    footer { margin-top: 40px; font-size: 13px; color: #888; }
-    .error { color: #e11d48; font-weight: 500; margin: 15px 0; }
-    .hidden { display: none !important; }
+
+    footer {
+      margin: 20px auto 10px;
+      font-size: 12px;
+      line-height: 1.9;
+      color: rgba(255,255,255,.7);
+    }
+
+    .error {
+      color: #fff;
+      background: rgba(255,50,80,.2);
+      border: 1px solid rgba(255,150,160,.4);
+      border-radius: 15px;
+      padding: 13px;
+      font-weight: 600;
+      margin: 15px 0;
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    small {
+      color: rgba(255,255,255,.8);
+    }
+
+    #result small {
+      color: rgba(255,255,255,.9) !important;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 400px) {
+      .card {
+        padding: 28px 18px;
+        border-radius: 27px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .code-box {
+        font-size: 25px;
+        letter-spacing: 6px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <div class="card">
+
     <div class="logo">🤖</div>
+
     <h1>POPKID MD</h1>
-    <p>Link your WhatsApp device</p>
+    <p>Link your WhatsApp device securely</p>
 
     <div class="toggle">
-      <div class="toggle-option active" id="togglePair" onclick="setMode('pair')">🔑 Pair Code</div>
-      <div class="toggle-option" id="toggleQr" onclick="setMode('qr')">📱 QR Code</div>
+      <div class="toggle-option active" id="togglePair" onclick="setMode('pair')">
+        🔑 Pair Code
+      </div>
+
+      <div class="toggle-option" id="toggleQr" onclick="setMode('qr')">
+        📱 QR Code
+      </div>
     </div>
 
     <!-- Pair code UI -->
     <div id="pairBlock">
-      <input type="text" id="phone" placeholder="256745626308" required>
-      <button onclick="generatePairCode()">🔑 Generate Pair Code</button>
+      <input
+        type="text"
+        id="phone"
+        placeholder="254***"
+        required
+      >
+
+      <button onclick="generatePairCode()">
+        🔑 Generate Pair Code
+      </button>
     </div>
 
     <!-- QR UI -->
     <div id="qrBlock" class="hidden">
-      <button onclick="generateQr()">📱 Generate QR Code</button>
+      <button onclick="generateQr()">
+        📱 Generate QR Code
+      </button>
     </div>
 
     <!-- Loading -->
     <div id="loader" class="loader">
       <div class="spinner"></div>
       <strong id="loaderText">Requesting...</strong>
-      <small style="color:#666; margin-top:8px;">This usually takes 5–20 seconds</small>
+      <small style="margin-top:8px;">
+        This usually takes 5–20 seconds
+      </small>
     </div>
 
     <!-- Pair code result -->
     <div id="result" style="display:none;">
-      <div class="code-box" id="codeDisplay">••••-••••-••••</div>
-      <button class="copy-btn" onclick="copyCode()">📋 Copy Code</button>
-      <small style="color:#555; display:block; margin-top:15px;">
+
+      <div class="code-box" id="codeDisplay">
+        ••••-••••-••••
+      </div>
+
+      <button class="copy-btn" onclick="copyCode()">
+        📋 Copy Code
+      </button>
+
+      <small style="display:block; margin-top:15px;">
         WhatsApp → Linked Devices → Link with phone number
       </small>
+
     </div>
 
     <!-- QR result -->
     <div id="qrBox" class="qr-box">
+
       <img id="qrImage" src="" alt="QR">
+
       <small>
-        Open WhatsApp → Linked Devices → <b>Link a Device</b><br>
+        Open WhatsApp → Linked Devices →
+        <b>Link a Device</b><br>
         Scan the QR above. Refreshes automatically.
       </small>
+
     </div>
 
     <div id="errorMsg" class="error" style="display:none;"></div>
+
   </div>
 
   <footer>
-    © 2026 Mr.Admin Blue | POPKID MD<br>
+    © 2026 POPKID | POPKID MD<br>
     All rights reserved 🔥
   </footer>
 
@@ -356,5 +539,6 @@
       })
     }
   </script>
+
 </body>
 </html>
